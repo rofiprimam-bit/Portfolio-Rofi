@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rofi Prima Maulana | AI Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Web3Forms Captcha Script -->
+    <script src="https://web3forms.com/client/script.js" async defer></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0f172a',
+                        cardBg: '#1e293b',
+                        primary: '#38bdf8', // Light blue
+                        secondary: '#818cf8', // Indigo
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* Hide Scrollbar for Horizontal Carousel */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Scrollbar khusus untuk daftar yang panjang di dalam card */
+        .card-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .card-scrollbar::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+        }
+
+        .card-scrollbar::-webkit-scrollbar-thumb {
+            background: #38bdf8;
+            border-radius: 4px;
+        }
+
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(56, 189, 248, 0.1), 0 8px 10px -6px rgba(56, 189, 248, 0.1);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        /* Fade In Animation */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            visibility: hidden;
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            will-change: opacity, visibility;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+            visibility: visible;
+        }
+
+        /* Toast notification */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #10b981;
+            color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            padding: 16px;
+            position: fixed;
+            z-index: 100;
+            bottom: 30px;
+            right: 30px;
+            font-size: 15px;
+            opacity: 0;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        #toast.error {
+            background-color: #ef4444;
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-primary selection:text-darkBg">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <a href="#" class="text-2xl font-bold tracking-tighter">
+                        <span class="text-white">Rofi</span><span class="text-primary">Prima</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-4">
+                    <div class="flex items-baseline space-x-6 mr-4">
+                        <a href="#home" data-i18n="navHome"
+                            class="hover:text-primary text-gray-300 px-3 py-2 rounded-md text-sm font-medium transition-colors">Beranda</a>
+                        <a href="#about" data-i18n="navAbout"
+                            class="hover:text-primary text-gray-300 px-3 py-2 rounded-md text-sm font-medium transition-colors">Tentang
+                            Saya</a>
+                        <a href="#skills" data-i18n="navSkills"
+                            class="hover:text-primary text-gray-300 px-3 py-2 rounded-md text-sm font-medium transition-colors">Keahlian</a>
+                        <a href="#projects" data-i18n="navProjects"
+                            class="hover:text-primary text-gray-300 px-3 py-2 rounded-md text-sm font-medium transition-colors">Proyek</a>
+                        <a href="#freelance" data-i18n="navServices"
+                            class="hover:text-primary text-gray-300 px-3 py-2 rounded-md text-sm font-medium transition-colors">Layanan</a>
+                        <a href="#contact" data-i18n="navContact"
+                            class="bg-primary/10 text-primary border border-primary/30 hover:bg-primary hover:text-darkBg px-4 py-2 rounded-full text-sm font-medium transition-all">Hubungi
+                            Saya</a>
+                    </div>
+                    <!-- Language Toggle Desktop -->
+                    <button id="langToggleBtn"
+                        class="flex items-center gap-2 border border-gray-600 rounded-full px-3 py-1.5 text-xs font-bold hover:border-primary hover:text-primary transition-colors text-white">
+                        <i class="fas fa-globe"></i> <span id="currentLangText">EN</span>
+                    </button>
+                </div>
+                <!-- Mobile menu button & Lang toggle -->
+                <div class="md:hidden flex items-center gap-4">
+                    <button id="langToggleBtnMobile"
+                        class="text-xs font-bold border border-gray-600 rounded-full px-2 py-1 hover:text-primary">
+                        EN
+                    </button>
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cardBg border-t border-gray-800 absolute w-full">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 shadow-xl">
+                <a href="#home" data-i18n="navHome"
+                    class="text-gray-300 hover:text-primary block px-3 py-2 rounded-md text-base font-medium">Beranda</a>
+                <a href="#about" data-i18n="navAbout"
+                    class="text-gray-300 hover:text-primary block px-3 py-2 rounded-md text-base font-medium">Tentang
+                    Saya</a>
+                <a href="#skills" data-i18n="navSkills"
+                    class="text-gray-300 hover:text-primary block px-3 py-2 rounded-md text-base font-medium">Keahlian</a>
+                <a href="#projects" data-i18n="navProjects"
+                    class="text-gray-300 hover:text-primary block px-3 py-2 rounded-md text-base font-medium">Proyek</a>
+                <a href="#freelance" data-i18n="navServices"
+                    class="text-gray-300 hover:text-primary block px-3 py-2 rounded-md text-base font-medium">Layanan</a>
+                <a href="#contact" data-i18n="navContact"
+                    class="text-primary block px-3 py-2 rounded-md text-base font-medium">Hubungi Saya</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home"
+        class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 fade-in-section">
+        <!-- Background Effects -->
+        <div
+            class="absolute top-0 -left-4 w-72 h-72 bg-primary rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob">
+        </div>
+        <div
+            class="absolute top-0 -right-4 w-72 h-72 bg-secondary rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000">
+        </div>
+        <div
+            class="absolute -bottom-8 left-20 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000">
+        </div>
+        <!-- <div
+            class="absolute -bottom-8 right-20 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000">
+        </div> -->
+        <div
+            class="absolute -bottom-8 right-20 w-72 h-72 bg-primary rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div
+                class="inline-block mb-4 px-4 py-1.5 rounded-full border border-gray-700 bg-gray-800/50 backdrop-blur-sm">
+                <span class="text-sm font-medium text-gray-300 flex items-center gap-2" data-i18n-html="heroBadge">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Bersedia untuk Proyek
+                    Freelance
+                </span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6" data-i18n-html="heroTitle">
+                Halo, Saya <br class="md:hidden" />
+                <span class="gradient-text">Rofi Prima M.</span>
+            </h1>
+            <p class="mt-4 text-xl md:text-2xl text-gray-400 mb-8 max-w-3xl mx-auto font-light"
+                data-i18n-html="heroDesc">
+                seorang <strong class="text-white font-semibold">AI Engineer & Blockchain Engineer</strong> yang
+                memanfaatkan AI untuk analitik prediktif, pengambilan keputusan adaptif, dan efisiensi dalam membangun
+                platform yang aman sekaligus cerdas.
+                <!-- Membangun solusi cerdas masa depan. Saya seorang <strong class="text-white font-semibold">AI
+                    Engineer</strong> & Machine Learning Specialist yang mengubah data kompleks menjadi keputusan bisnis
+                yang dapat ditindaklanjuti. -->
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#projects" data-i18n="heroBtn1"
+                    class="px-8 py-4 bg-white text-darkBg font-bold rounded-full hover:bg-gray-200 transition-colors shadow-lg shadow-white/10">
+                    Lihat Portofolio
+                </a>
+                <a href="#contact" data-i18n-html="heroBtn2"
+                    class="px-8 py-4 bg-transparent border border-gray-600 text-white font-bold rounded-full hover:border-primary hover:text-primary transition-colors flex items-center justify-center gap-2">
+                    Mari Berdiskusi <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-cardBg/30 border-y border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 fade-in-section">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="order-2 lg:order-1 relative flex justify-center">
+                    <!-- Square Image Modification -->
+                    <div class="relative w-full max-w-md aspect-square">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-tr from-primary to-secondary rounded-2xl transform -rotate-3 opacity-30">
+                        </div>
+                        <img src="images/png-rofi.png" alt="1647199793961"
+                            class="relative rounded-2xl shadow-2xl w-full h-full object-cover transition-all duration-500 border border-gray-700">
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6"><span class="text-primary">01.</span> <span
+                            data-i18n="aboutTitle">Tentang Saya</span></h2>
+                    <p class="text-gray-400 text-lg mb-6 leading-relaxed" data-i18n="aboutDesc1">
+                        Saya adalah seorang Blockchain Developer dengan 3 tahun pengalaman membangun smart contract dan infrastruktur blockchain yang aman dan scalable. Kini aktif mengembangkan keahlian sebagai AI Engineer, dengan fokus pada LLMs, RAG, vector databases, dan reasoning models.
+                    </p>
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed" data-i18n-html="aboutDesc2">
+                        Saya juga mengeksplorasi ekosistem AMD Ryzen AI dan akselerasi NPU/GPU untuk mengoptimalkan workflow AI lokal. Didukung sertifikasi Google di bidang AI Essentials dan Cyber Security, saya berkomitmen menghadirkan solusi inovatif yang menggabungkan blockchain, AI, dan hardware acceleration untuk dampak nyata.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-cardBg p-4 rounded-xl border border-gray-800">
+                            <h3 class="text-3xl font-bold text-white mb-1">7+</h3>
+                            <p class="text-sm text-gray-500" data-i18n="stat1">Proyek Selesai</p>
+                        </div>
+                        <div class="bg-cardBg p-4 rounded-xl border border-gray-800">
+                            <h3 class="text-3xl font-bold text-white mb-1">3</h3>
+                            <p class="text-sm text-gray-500" data-i18n="stat2">Tahun Pengalaman</p>
+                        </div>
+                        <div class="bg-cardBg p-4 rounded-xl border border-gray-800">
+                            <h3 class="text-3xl font-bold text-white mb-1">10+</h3>
+                            <p class="text-sm text-gray-500" data-i18n="stat3">Sertifikasi yang Diperoleh</p>
+                        </div>
+                        <div class="bg-cardBg p-4 rounded-xl border border-gray-800">
+                            <h3 class="text-3xl font-bold text-white mb-1">1</h3>
+                            <p class="text-sm text-gray-500" data-i18n="stat4">Publikasi Riset</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 fade-in-section">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4"><span class="text-primary">02.</span> <span
+                            data-i18n="skillsTitle">Keahlian & Teknologi</span></h2>
+                    <p class="text-gray-400 max-w-2xl" data-i18n="skillsDesc">Alat dan teknologi yang saya gunakan
+                        sehari-hari untuk membangun arsitektur sistem yang tangguh.</p>
+                </div>
+                <!-- Carousel Controls -->
+                <div class="flex gap-2">
+                    <button id="btnPrevSkill"
+                        class="w-8 h-8 md:w-10 md:h-10 rounded-full border border-gray-600 flex items-center justify-center text-gray-400 hover:text-white hover:border-primary transition-colors text-sm md:text-base"><i
+                            class="fas fa-arrow-left"></i></button>
+                    <button id="btnNextSkill"
+                        class="w-8 h-8 md:w-10 md:h-10 rounded-full border border-gray-600 flex items-center justify-center text-gray-400 hover:text-white hover:border-primary transition-colors text-sm md:text-base"><i
+                            class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Skills Carousel Container -->
+            <div class="relative w-full">
+
+                <div id="skillsContainer" class="flex overflow-x-auto snap-x snap-mandatory gap-6 no-scrollbar pb-8">
+
+                    <!-- Card 1: Languages -->
+                    <div
+                        class="bg-cardBg rounded-2xl p-8 border border-gray-800 w-[85vw] md:w-[380px] shrink-0 snap-center">
+                        <div
+                            class="w-12 h-12 bg-primary/20 text-primary rounded-lg flex items-center justify-center text-xl mb-6">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4" data-i18n="skillCat1">Bahasa Pemrograman</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center justify-between"><span class="flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="TypeScript" class="w-5 h-5"><span class="text-gray-300">TypeScript</span></span><span 
+                                class="text-primary font-medium">90%</span></li>
+                            <div class="w-full bg-gray-700 rounded-full h-1.5 mb-4">
+                                <div class="bg-primary h-1.5 rounded-full" style="width: 90%"></div>
+                            </div>
+                            <li class="flex items-center justify-between"><span class="flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/solidity/solidity-original.svg" alt="Solidity" class="w-5 h-5"><span class="text-gray-300">Solidity</span></span><span 
+                                class="text-primary font-medium">90%</span></li>
+                            <div class="w-full bg-gray-700 rounded-full h-1.5 mb-4">
+                                <div class="bg-primary h-1.5 rounded-full" style="width: 90%"></div>
+                            </div>
+                            <li class="flex items-center justify-between"><span class="flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original.svg" alt="Golang" class="w-5 h-5"><span class="text-gray-300">GoLang</span></span><span
+                                    class="text-primary font-medium">85%</span></li>
+                            <div class="w-full bg-gray-700 rounded-full h-1.5 mb-4">
+                                <div class="bg-primary h-1.5 rounded-full" style="width: 85%"></div>
+                            </div>
+                            <li class="flex items-center justify-between"><span class="flex items-center gap-2"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" class="w-5 h-5"><span class="text-gray-300">Python</span></span><span
+                                    class="text-primary font-medium">75%</span></li>
+                            <div class="w-full bg-gray-700 rounded-full h-1.5 mb-4">
+                                <div class="bg-primary h-1.5 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </ul>
+                    </div>
+
+                    <!-- Card 2: AI Tools & Frameworks -->
+                    <div
+                        class="bg-cardBg rounded-2xl p-8 border border-gray-800 w-[85vw] md:w-[380px] shrink-0 snap-center">
+                        <div
+                            class="w-12 h-12 bg-secondary/20 text-secondary rounded-lg flex items-center justify-center text-xl mb-6">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4" data-i18n="skillCat2">Alat dan Kerangka Kerja AI</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-sm border border-gray-700">Ryzen AI Software</span>
+                            <span
+                                class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-sm border border-gray-700">Lemonade</span>
+                            <span
+                                class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-sm border border-gray-700">LM Studio</span>
+                            <span
+                                class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-sm border border-gray-700">PyTorch</span>
+                            <span
+                                class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-sm border border-gray-700">TensorFlow</span>
+                            <span
+                                class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-sm border border-gray-700">Scikit-Learn</span>
+                            <span
+                                class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-sm border border-gray-700">HuggingFace Transformers</span>    
+                            <!-- <span
+                                class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-sm border border-gray-700">OpenCV</span>
+                            <span
+                                class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-sm border border-gray-700">LangChain</span>
+                            <span
+                                class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-sm border border-gray-700">YOLO</span> -->
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Blockchain Tools & Frameworks -->
+                    <div
+                        class="bg-cardBg rounded-2xl p-8 border border-gray-800 w-[85vw] md:w-[380px] shrink-0 snap-center">
+                        <div class="w-12 h-12 bg-amber-500/10 text-amber-500 rounded-lg flex items-center justify-center text-xl mb-6">
+                            <i class="fas fa-cubes"></i> 
+                        </div>
+                        <h3 class="text-xl font-bold mb-4" data-i18n="skillCat3">Alat dan Kerangka Kerja Blockchain</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-sm border border-gray-700">Truffle</span>
+                            <span
+                                class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-sm border border-gray-700">Hardhat</span>
+                            <span
+                                class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-sm border border-gray-700">Foundry</span>
+                            <span
+                                class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-sm border border-gray-700">Go Quorum</span>
+                            <span
+                                class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-sm border border-gray-700">RemixIDE</span>
+                            <span
+                                class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-sm border border-gray-700">Web3.js</span>
+                            <span
+                                class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-sm border border-gray-700">Ethers.js</span>    
+                            <span
+                                class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-sm border border-gray-700">Ganache</span>
+                            <span
+                                class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-sm border border-gray-700">Metamask</span>
+                            <span
+                                class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-sm border border-gray-700">IPFS</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Backend -->
+                    <div
+                        class="bg-cardBg rounded-2xl p-8 border border-gray-800 w-[85vw] md:w-[380px] shrink-0 snap-center">
+                        <div
+                            class="w-12 h-12 bg-orange-500/20 text-orange-400 rounded-lg flex items-center justify-center text-xl mb-6">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4" data-i18n="skillCat4">Backend Development</h3>
+                        <ul class="space-y-4 text-gray-300">
+                            <li class="flex items-center gap-3"><i class="fas fa-bolt text-yellow-400 text-xl w-6"></i>
+                                FastAPI & Flask</li>
+                            <li class="flex items-center gap-3"><i
+                                    class="fab fa-node-js text-green-500 text-xl w-6"></i> Node.js & Express</li>
+                            <li class="flex items-center gap-3"><i
+                                    class="fas fa-database text-blue-400 text-xl w-6"></i> PostgreSQL</li>
+                            <li class="flex items-center gap-3"><i
+                                    class="fas fa-network-wired text-purple-400 text-xl w-6"></i> RESTful APIs
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 5: Cloud and DevOps -->
+                    <div
+                        class="bg-cardBg rounded-2xl p-8 border border-gray-800 w-[85vw] md:w-[380px] shrink-0 snap-center">
+                        <div
+                            class="w-12 h-12 bg-green-500/20 text-green-400 rounded-lg flex items-center justify-center text-xl mb-6">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4" data-i18n="skillCat5">Cloud & DevOps</h3>
+                        <ul class="space-y-4 text-gray-300">
+                            <li class="flex items-center gap-3"><i class="fab fa-aws text-orange-400 text-xl w-6"></i>
+                                AWS (
+                                    <!-- SageMaker,  -->
+                                    EC2, S3 )</li>
+                            <!-- <li class="flex items-center gap-3"><i class="fab fa-google text-blue-400 text-xl w-6"></i>
+                                GCP (Vertex AI)</li> -->
+                            <li class="flex items-center gap-3"><i class="fab fa-docker text-blue-500 text-xl w-6"></i>
+                                Docker & PM2</li>
+                            <li class="flex items-center gap-3"><i
+                                    class="fas fa-code-branch text-gray-400 text-xl w-6"></i> GitLab, GitHub</li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 6: Cyber Security -->
+                    <div
+                        class="bg-cardBg rounded-2xl p-8 border border-gray-800 w-[85vw] md:w-[380px] shrink-0 snap-center">
+                        <div
+                            class="w-12 h-12 bg-red-500/20 text-red-400 rounded-lg flex items-center justify-center text-xl mb-6">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4" data-i18n="skillCat6">Cyber Security</h3>
+                        <ul class="space-y-4 text-gray-300">
+                            <!-- <li class="flex items-center gap-3"><i
+                                    class="fas fa-user-secret text-gray-400 text-xl w-6"></i> Penetration Testing</li> -->
+                            <li class="flex items-center gap-3"><i class="fas fa-lock text-yellow-500 text-xl w-6"></i>
+                                Cryptography Basics</li>
+                            <li class="flex items-center gap-3"><i class="fas fa-bug text-green-400 text-xl w-6"></i>
+                                Vulnerability Assessment</li>
+                            <li class="flex items-center gap-3"><i
+                                    class="fas fa-shield-virus text-blue-400 text-xl w-6"></i> Secure API Integration
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Experience Section -->
+    <section id="projects" class="py-24 bg-cardBg/30 border-y border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 fade-in-section">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4"><span class="text-primary">03.</span> <span
+                            data-i18n="projectTitle">Pengalaman Proyek</span></h2>
+                    <p class="text-gray-400" data-i18n="projectDesc">Beberapa karya terbaik yang pernah saya kembangkan.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Dynamic Project Grid Container -->
+            <div id="projectGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <!-- Injected via JavaScript -->
+            </div>
+
+            <!-- Pagination Controls -->
+            <div class="flex justify-center items-center gap-4 mt-8">
+                <button id="prevPageBtn"
+                    class="px-4 py-2 bg-gray-800 rounded-lg text-white hover:bg-primary transition disabled:opacity-50 disabled:cursor-not-allowed">
+                    <i class="fas fa-chevron-left"></i> <span data-i18n="prevBtn">Sebelumnya</span>
+                </button>
+                <span id="pageIndicator" class="text-gray-400 font-medium">1 / 2</span>
+                <button id="nextPageBtn"
+                    class="px-4 py-2 bg-gray-800 rounded-lg text-white hover:bg-primary transition disabled:opacity-50 disabled:cursor-not-allowed">
+                    <span data-i18n="nextBtn">Berikutnya</span> <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marketing / Freelance Services Section -->
+    <section id="freelance" class="py-24 relative overflow-hidden">
+        <!-- Abstract shape -->
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl -z-10">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 fade-in-section">
+            <div class="text-center mb-16">
+                <span class="text-primary font-semibold tracking-wider text-sm uppercase" data-i18n="srvSub">Solusi
+                    Untuk Bisnis Anda</span>
+                <h2 class="text-3xl md:text-5xl font-bold mt-2 mb-6" data-i18n="srvTitle">Layanan Freelance AI & Blockchain
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg" data-i18n="srvDesc">
+                    Butuh bantuan mengintegrasikan AI atau Blockchain yang aman? Saya siap mengubah ide kompleks menjadi produk bernilai.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-cardBg/50 backdrop-blur border border-gray-700 p-6 rounded-2xl hover:bg-cardBg transition-colors">
+                    <div class="w-14 h-14 bg-blue-500/20 text-blue-400 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3" data-i18n="srv1T">Integrasi LLM</h3>
+                    <p class="text-gray-400 text-sm" data-i18n="srv1D">Integrasi ChatGPT atau model open-source untuk otomatisasi dokumen dan chatbot cerdas.</p>
+                </div>
+
+                <div class="bg-cardBg/50 backdrop-blur border border-gray-700 p-6 rounded-2xl hover:bg-cardBg transition-colors">
+                    <div class="w-14 h-14 bg-purple-500/20 text-purple-400 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3" data-i18n="srv2T">Hardware-Accelerated AI</h3>
+                    <p class="text-gray-400 text-sm" data-i18n="srv2D">Optimalisasi model pada AMD Ryzen AI (NPU) dan NVIDIA TensorRT untuk performa tinggi dengan biaya rendah.</p>
+                </div>
+
+                <div class="bg-cardBg/50 backdrop-blur border border-gray-700 p-6 rounded-2xl hover:bg-cardBg transition-colors">
+                    <div class="w-14 h-14 bg-orange-500/20 text-orange-400 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3" data-i18n="srv3T">Blockchain Development</h3>
+                    <p class="text-gray-400 text-sm" data-i18n="srv3D">Pengembangan Smart Contracts dan DApps yang aman, efisien, dan transparan di berbagai jaringan blockchain.</p>
+                </div>
+
+                <div class="bg-cardBg/50 backdrop-blur border border-gray-700 p-6 rounded-2xl hover:bg-cardBg transition-colors">
+                    <div class="w-14 h-14 bg-green-500/20 text-green-400 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3" data-i18n="srv4T">Keamanan & Backend</h3>
+                    <p class="text-gray-400 text-sm" data-i18n="srv4D">Arsitektur API yang aman dan skalabel untuk menghubungkan AI ke aplikasi utama Anda.</p>
+                </div>
+                <!-- <div
+                    class="bg-cardBg/50 backdrop-blur border border-gray-700 p-6 rounded-2xl hover:bg-cardBg transition-colors">
+                    <div
+                        class="w-14 h-14 bg-blue-500/20 text-blue-400 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3" data-i18n="srv1T">Custom AI/ML Models</h3>
+                    <p class="text-gray-400 text-sm" data-i18n="srv1D">Pembuatan model Machine Learning dari nol sesuai
+                        dengan kebutuhan spesifik data bisnis Anda.</p>
+                </div>
+                <div
+                    class="bg-cardBg/50 backdrop-blur border border-gray-700 p-6 rounded-2xl hover:bg-cardBg transition-colors">
+                    <div
+                        class="w-14 h-14 bg-purple-500/20 text-purple-400 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3" data-i18n="srv2T">Integrasi LLM & NLP</h3>
+                    <p class="text-gray-400 text-sm" data-i18n="srv2D">Integrasi ChatGPT atau model open-source untuk
+                        otomatisasi dokumen dan chatbot cerdas.</p>
+                </div>
+                <div
+                    class="bg-cardBg/50 backdrop-blur border border-gray-700 p-6 rounded-2xl hover:bg-cardBg transition-colors">
+                    <div
+                        class="w-14 h-14 bg-green-500/20 text-green-400 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3" data-i18n="srv3T">Computer Vision</h3>
+                    <p class="text-gray-400 text-sm" data-i18n="srv3D">Sistem pengenalan gambar, deteksi objek,
+                        pengawasan otomatis, dan OCR dokumen.</p>
+                </div>
+                <div
+                    class="bg-cardBg/50 backdrop-blur border border-gray-700 p-6 rounded-2xl hover:bg-cardBg transition-colors">
+                    <div
+                        class="w-14 h-14 bg-orange-500/20 text-orange-400 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3" data-i18n="srv4T">Keamanan & Backend</h3>
+                    <p class="text-gray-400 text-sm" data-i18n="srv4D">Arsitektur API yang aman dan skalabel untuk
+                        menghubungkan AI ke aplikasi utama Anda.</p>
+                </div>
+
+                <div class="bg-cardBg/50 backdrop-blur border border-gray-700 p-6 rounded-2xl hover:bg-cardBg transition-colors">
+                    <div class="w-14 h-14 bg-blue-500/20 text-blue-400 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3" data-i18n="srv1T">Hardware-Accelerated AI</h3>
+                    <p class="text-gray-400 text-sm" data-i18n="srv1D">Optimalisasi model pada AMD Ryzen AI (NPU) dan NVIDIA TensorRT untuk performa tinggi dengan biaya rendah.</p>
+                </div>
+
+                <div class="bg-cardBg/50 backdrop-blur border border-gray-700 p-6 rounded-2xl hover:bg-cardBg transition-colors">
+                    <div class="w-14 h-14 bg-purple-500/20 text-purple-400 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-sitemap"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3" data-i18n="srv2T">Autonomous Revenue Systems</h3>
+                    <p class="text-gray-400 text-sm" data-i18n="srv2D">Implementasi Hydra Strategy untuk ekosistem otomatisasi konten dan monitoring finansial mandiri.</p>
+                </div>
+
+                <div class="bg-cardBg/50 backdrop-blur border border-gray-700 p-6 rounded-2xl hover:bg-cardBg transition-colors">
+                    <div class="w-14 h-14 bg-green-500/20 text-green-400 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3" data-i18n="srv3T">Privacy-First Local LLM</h3>
+                    <p class="text-gray-400 text-sm" data-i18n="srv3D">Solusi LLM on-premise menggunakan LM Studio/Ollama untuk menjaga privasi data tanpa ketergantungan cloud.</p>
+                </div>
+
+                <div class="bg-cardBg/50 backdrop-blur border border-gray-700 p-6 rounded-2xl hover:bg-cardBg transition-colors">
+                    <div class="w-14 h-14 bg-amber-500/20 text-amber-500 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3" data-i18n="srv4T">Blockchain Development</h3>
+                    <p class="text-gray-400 text-sm" data-i18n="srv4D">Pengembangan Smart Contracts dan DApps yang aman, efisien, dan transparan di berbagai jaringan blockchain.</p>
+                </div>
+
+                <div class="bg-cardBg/50 backdrop-blur border border-gray-700 p-6 rounded-2xl hover:bg-cardBg transition-colors">
+                    <div class="w-14 h-14 bg-emerald-500/20 text-emerald-400 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3" data-i18n="srv5T">Automated Investment Bots</h3>
+                    <p class="text-gray-400 text-sm" data-i18n="srv5D">Sistem bot cerdas berbasis analisis sentimen untuk manajemen portofolio aset digital dan reksadana otomatis.</p>
+                </div>
+
+                <div class="bg-cardBg/50 backdrop-blur border border-gray-700 p-6 rounded-2xl hover:bg-cardBg transition-colors">
+                    <div class="w-14 h-14 bg-indigo-500/20 text-indigo-400 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3" data-i18n="srv6T">AI Agent Orchestration</h3>
+                    <p class="text-gray-400 text-sm" data-i18n="srv6D">Integrasi workflow kompleks menggunakan Make.com/n8n untuk menghubungkan AI ke operasional bisnis harian.</p>
+                </div>
+
+                <div class="bg-cardBg/50 backdrop-blur border border-gray-700 p-6 rounded-2xl hover:bg-cardBg transition-colors">
+                    <div class="w-14 h-14 bg-cyan-500/20 text-cyan-400 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3" data-i18n="srv7T">Scalable AI Backend</h3>
+                    <p class="text-gray-400 text-sm" data-i18n="srv7D">Arsitektur backend API yang kuat dan aman untuk menangani permintaan AI skala besar tanpa downtime.</p>
+                </div>
+
+                <div class="bg-cardBg/50 backdrop-blur border border-gray-700 p-6 rounded-2xl hover:bg-cardBg transition-colors">
+                    <div class="w-14 h-14 bg-orange-500/20 text-orange-400 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3" data-i18n="srv8T">Web3 Data Analytics</h3>
+                    <p class="text-gray-400 text-sm" data-i18n="srv8D">Analisis data on-chain dan pengindeksan IPFS berbasis AI untuk mendeteksi tren pasar secara real-time.</p>
+                </div>
+
+                <div class="bg-cardBg/50 backdrop-blur border border-gray-700 p-6 rounded-2xl hover:bg-cardBg transition-colors">
+                    <div class="w-14 h-14 bg-rose-500/20 text-rose-400 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3" data-i18n="srv9T">Edge AI Optimization</h3>
+                    <p class="text-gray-400 text-sm" data-i18n="srv9D">Efisiensi biaya operasional dengan memaksimalkan Edge Computing dan pemrosesan pada NPU lokal.</p>
+                </div>
+
+                <div class="bg-cardBg/50 backdrop-blur border border-gray-700 p-6 rounded-2xl hover:bg-cardBg transition-colors">
+                    <div class="w-14 h-14 bg-red-500/20 text-red-400 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3" data-i18n="srv10T">AI Cyber Defense</h3>
+                    <p class="text-gray-400 text-sm" data-i18n="srv10D">Sistem pertahanan siber otomatis berbasis AI untuk melindungi infrastruktur API dan integritas data bisnis.</p>
+                </div> -->
+            </div>
+
+            <!-- CTA -->
+            <div
+                class="mt-16 bg-gradient-to-r from-gray-800 to-cardBg border border-gray-700 rounded-3xl p-8 md:p-12 text-center md:text-left flex flex-col md:flex-row items-center justify-between">
+                <div class="mb-6 md:mb-0 md:mr-8">
+                    <h3 class="text-2xl md:text-3xl font-bold text-white mb-2" data-i18n="ctaTitle">Punya ide proyek AI?
+                    </h3>
+                    <p class="text-gray-400" data-i18n="ctaDesc">Mari jadwalkan meeting gratis selama 30 menit untuk
+                        membahas kebutuhan Anda.</p>
+                </div>
+                <a href="#contact" data-i18n="ctaBtn"
+                    class="whitespace-nowrap px-8 py-4 bg-primary text-darkBg font-bold rounded-full hover:bg-blue-400 transition-colors shadow-lg shadow-primary/30">
+                    Sewa Jasa Saya
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-cardBg/50 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 fade-in-section">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6"><span class="text-primary">04.</span> <span
+                            data-i18n="contactTitle">Hubungi Saya</span></h2>
+                    <p class="text-gray-400 text-lg mb-8" data-i18n="contactDesc">
+                        Tertarik berkolaborasi, ada pertanyaan, atau sekadar menyapa? Kotak masuk saya selalu terbuka!
+                    </p>
+
+                    <div class="space-y-6">
+                        <!-- Email -->
+                        <div class="flex items-start">
+                            <a href="mailto:rofi.prima@gmail.com?subject=Halo%20Rofi&body=Hi%20Rofi,%20saya%20ingin%20berkolaborasi..."
+                                target="_blank"
+                                class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center text-primary text-xl shrink-0">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <div class="ml-4">
+                                <h4 class="text-white font-medium text-lg">
+                                    <a href="mailto:rofi.prima@gmail.com?subject=Halo%20Rofi" target="_blank"
+                                        class="hover:underline" data-i18n="emailTitle">Email</a>
+                                </h4>
+                                <p class="text-gray-400" data-i18n="emailDesc">rofi.prima@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <!-- LinkedIn -->
+                        <div class="flex items-start">
+                            <a href="https://www.linkedin.com/in/rofi-prima-maulana/" target="_blank"
+                                class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center text-primary text-xl shrink-0">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <div class="ml-4">
+                                <h4 class="text-white font-medium text-lg">
+                                    <a href="https://www.linkedin.com/in/rofi-prima-maulana/" target="_blank"
+                                        class="hover:underline" data-i18n="linkedinTitle">LinkedIn</a>
+                                </h4>
+                                <p class="text-gray-400" data-i18n="linkedinDesc">linkedin.com/in/rofi-prima-maulana/
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="flex items-start">
+                            <a href="https://www.google.com/maps/place/Central+Jakarta,+Jakarta,+Indonesia/"
+                                target="_blank"
+                                class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center text-primary text-xl shrink-0">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </a>
+                            <div class="ml-4">
+                                <h4 class="text-white font-medium text-lg" data-i18n="locTitle">
+                                    <a href="https://www.google.com/maps/place/Central+Jakarta,+Jakarta,+Indonesia/"
+                                        target="_blank" class="hover:underline">Lokasi</a>
+                                </h4>
+                                <p class="text-gray-400" data-i18n="locDesc">Jakarta Pusat, Indonesia (Available Remote)
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Web3Forms -->
+                <div class="bg-darkBg rounded-2xl p-8 border border-gray-700 shadow-xl relative">
+                    <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" class="space-y-6">
+                        <!-- REPLACE THIS KEY WITH YOUR WEB3FORMS ACCESS KEY -->
+                        <input type="hidden" name="access_key" value="6a5be38c-61de-4fb2-8d4e-19efcd88f96a">
+                        <!-- Custom redirect, if left empty it handles via JS below -->
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-400 mb-2"
+                                    data-i18n="formName">Nama Lengkap</label>
+                                <!-- Validasi Frontend: Mencegah input script berbahaya secara kasat mata -->
+                                <input type="text" id="name" name="name" required pattern="^[a-zA-Z\s\.\,\']+$"
+                                    title="Hanya huruf yang diperbolehkan"
+                                    class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors placeholder-gray-600"
+                                    placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-400 mb-2"
+                                    data-i18n="formEmail">Alamat Email</label>
+                                <input type="email" id="email" name="email" required
+                                    class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors placeholder-gray-600"
+                                    placeholder="john@company.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-gray-400 mb-2"
+                                data-i18n="formSubj">Subjek Pekerjaan</label>
+                            <select id="subject" name="subject"
+                                class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors appearance-none">
+                                <option value="freelance" data-i18n="opt1">Proyek Freelance AI</option>
+                                <option value="consulting" data-i18n="opt2">Konsultasi Data / Security</option>
+                                <option value="fulltime" data-i18n="opt3">Tawaran Full-time</option>
+                                <option value="other" data-i18n="opt4">Lainnya</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-400 mb-2"
+                                data-i18n="formMsg">Pesan Anda</label>
+                            <!-- MaxLength 1000 karakter dan Placeholder Dinamis (Update Permintaan ke-4) -->
+                            <textarea id="message" name="message" rows="4" required maxlength="1000"
+                                data-i18n-placeholder="formMsgPlaceholder"
+                                class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all resize-none"></textarea>
+                            <div class="text-right mt-1"><span id="charCount"
+                                    class="text-xs text-gray-500">0/1000</span></div>
+                        </div>
+
+                        <!-- Web3Forms Honeypot spam protection -->
+                        <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+                        <!-- Catatan: Anda tidak perlu key khusus jika menggunakan data-captcha="true" bawaan Web3forms -->
+                        <div class="h-captcha" data-captcha="true"></div>
+
+                        <button type="submit" id="submitBtn"
+                            class="w-full bg-primary hover:bg-blue-400 text-darkBg font-bold py-4 rounded-lg transition-all transform active:scale-[0.98] flex justify-center items-center gap-2">
+                            <span data-i18n="formBtn">Kirim Pesan</span> <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darkBg py-8 border-t border-gray-800 text-center">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="text-gray-500 text-sm">
+                &copy; <span id="year"></span> Rofi Prima Maulana. <span data-i18n="footerText">Didesain dengan hati dan
+                    kode.</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast">Pesan berhasil dikirim!</div>
+
+    <!-- Project Detail Modal -->
+    <style>
+        #projectDetailModal {
+            display: none !important;
+        }
+        #projectDetailModal.visible {
+            display: flex !important;
+        }
+        #projectDetailModal.visible {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .detail-modal-content {
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .detail-image-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.5rem;
+            cursor: pointer;
+        }
+        .detail-image-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .detail-image-item:hover img {
+            transform: scale(1.05);
+        }
+        .detail-image-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.4);
+            transition: background-color 0.3s ease;
+        }
+        .detail-image-item:hover .detail-image-overlay {
+            background-color: rgba(0, 0, 0, 0);
+        }
+    </style>
+    <div id="projectDetailModal" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center backdrop-blur-sm p-2 sm:p-4 overflow-y-auto">
+        <div class="bg-cardBg rounded-xl sm:rounded-2xl border border-gray-800 w-full max-w-2xl sm:max-w-3xl lg:max-w-4xl shadow-2xl detail-modal-content">
+            <!-- Close Button -->
+            <button id="closeProjectDetail" class="fixed top-2 right-2 sm:top-4 sm:right-4 text-white hover:text-primary text-xl sm:text-2xl z-60 cursor-pointer bg-black/50 hover:bg-primary/30 rounded-full w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center transition"><i class="fas fa-times"></i></button>
+
+            <!-- Modal Content -->
+            <div class="p-4 sm:p-6 md:p-8">
+                <!-- Title -->
+                <h2 id="detailTitle" class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-4 pr-8"></h2>
+
+                <!-- Image Gallery -->
+                <div id="detailImageGallery" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-6 sm:mb-8">
+                    <!-- Injected via JavaScript -->
+                </div>
+
+                <!-- Description -->
+                <div class="mb-6 sm:mb-8">
+                    <h3 class="text-base sm:text-lg font-semibold text-primary mb-2 sm:mb-3" data-i18n="detailFullDesc">Deskripsi Lengkap</h3>
+                    <p id="detailDesc" class="text-gray-300 leading-relaxed text-xs sm:text-sm md:text-base whitespace-pre-wrap"></p>
+                </div>
+
+                <!-- Tags -->
+                <div class="mb-6 sm:mb-8">
+                    <h3 class="text-base sm:text-lg font-semibold text-primary mb-2 sm:mb-3" data-i18n="detailTech">Teknologi</h3>
+                    <div id="detailTags" class="flex flex-wrap gap-2">
+                        <!-- Injected via JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col xs:flex-row gap-2 sm:gap-3 pt-4 sm:pt-6 border-t border-gray-700">
+                    <button id="viewProjectBtn" class="flex-1 px-4 sm:px-6 py-2 bg-primary hover:bg-primary/80 text-black font-semibold rounded-lg transition cursor-pointer text-center text-sm sm:text-base" data-i18n="detailViewProject">Lihat Project</button>
+                    <button id="closeDetailBtn" class="flex-1 px-4 sm:px-6 py-2 bg-gray-800 hover:bg-gray-700 text-white rounded-lg transition cursor-pointer text-sm sm:text-base font-medium" data-i18n="detailClose">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Restricted Access Notification Modal -->
+    <style>
+        #restrictedAccessModal {
+            display: none !important;
+        }
+        #restrictedAccessModal.visible {
+            display: flex !important;
+        }
+    </style>
+    <div id="restrictedAccessModal" class="fixed inset-0 z-[60] bg-black/80 flex items-center justify-center backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-cardBg rounded-xl sm:rounded-2xl border border-gray-800 w-full max-w-md shadow-2xl">
+            <!-- Close Button -->
+            <button id="closeRestrictedModal" class="absolute top-4 right-4 sm:top-6 sm:right-6 text-white hover:text-primary text-xl sm:text-2xl z-60 cursor-pointer transition"><i class="fas fa-times"></i></button>
+
+            <!-- Modal Content -->
+            <div class="p-6 sm:p-8 text-center">
+                <!-- Icon -->
+                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-yellow-500/20 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
+                    <i class="fas fa-lock text-yellow-400 text-2xl sm:text-3xl"></i>
+                </div>
+
+                <!-- Title -->
+                <h3 class="text-xl sm:text-2xl font-bold text-white mb-3 sm:mb-4" data-i18n="restrictedTitle">Akses Terbatas</h3>
+
+                <!-- Description -->
+                <p id="restrictedDesc" class="text-gray-300 text-sm sm:text-base leading-relaxed mb-6 sm:mb-8"></p>
+
+                <!-- Details -->
+                <div class="bg-gray-800/50 rounded-lg p-4 sm:p-6 mb-6 sm:mb-8 text-left border border-gray-700">
+                    <p class="text-gray-300 text-xs sm:text-sm mb-3"><span class="text-primary font-semibold" data-i18n="restrictedWhy">Mengapa?</span> <span data-i18n="restrictedWhyDesc">Project ini dikembangkan berdasarkan perjanjian kerjasama eksklusif dengan klien.</span></p>
+                    <p class="text-gray-300 text-xs sm:text-sm"><span class="text-primary font-semibold" data-i18n="restrictedInfo">Info Lebih Lanjut:</span> <span data-i18n="restrictedInfoDesc">Hubungi saya untuk mengetahui portfolio lengkap atau pembelajaran teknis dari project ini.</span></p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-2 sm:gap-3">
+                    <button id="closeRestrictedBtn" class="flex-1 px-4 sm:px-6 py-2 bg-gray-800 hover:bg-gray-700 text-white rounded-lg transition cursor-pointer text-sm sm:text-base font-medium" data-i18n="restrictedClose">Tutup</button>
+                    <a href="#contact" id="contactRestrictedBtn" class="flex-1 px-4 sm:px-6 py-2 bg-primary hover:bg-primary/80 text-black rounded-lg transition cursor-pointer text-center text-sm sm:text-base font-semibold" data-i18n="restrictedContact">Hubungi Saya</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <style>
+        #lightbox {
+            display: none;
+        }
+        #lightbox.visible {
+            display: flex;
+        }
+    </style>
+    <div id="lightbox"
+        class="fixed inset-0 z-[60] bg-black/95 flex-col justify-center items-center backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        <button id="closeLightbox" class="absolute top-6 right-6 text-white hover:text-primary text-3xl z-70 cursor-pointer"><i
+                class="fas fa-times"></i></button>
+
+        <div class="relative w-full max-w-5xl px-4 flex justify-between items-center h-[60vh] md:h-[80vh]">
+            <button id="lightboxPrev" class="text-white hover:text-primary text-3xl md:text-4xl p-2 md:p-4 shrink-0 cursor-pointer"><i
+                    class="fas fa-chevron-left"></i></button>
+
+            <div class="relative h-full w-full mx-2 md:mx-4 flex items-center justify-center">
+                <img id="lightboxImg" src="" alt="Project Image"
+                    class="max-h-full max-w-full object-contain rounded-lg shadow-2xl">
+            </div>
+
+            <button id="lightboxNext" class="text-white hover:text-primary text-3xl md:text-4xl p-2 md:p-4 shrink-0 cursor-pointer"><i
+                    class="fas fa-chevron-right"></i></button>
+        </div>
+        <div id="lightboxIndicator" class="text-white/70 mt-4 tracking-widest font-mono text-sm md:text-base">1 / 3</div>
+    </div>
+
+    <!-- MAIN JAVASCRIPT -->
+    <script>
+        // Set Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // ----------------------------------------------------
+        // I18N (LOCALIZATION) DICTIONARY
+        // ----------------------------------------------------
+        const i18n = {
+            id: {
+                navHome: "Beranda", navAbout: "Tentang Saya", navSkills: "Keahlian", navProjects: "Proyek", navServices: "Layanan", navContact: "Hubungi Saya",
+                heroBadge: '<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Tersedia untuk Proyek Freelance',
+                heroTitle: 'Halo, Saya <br class="md:hidden" /> <span class="gradient-text">Rofi Prima M.</span>',
+                heroDesc: 'seorang <strong class="text-white font-semibold">AI Engineer & Blockchain Engineer</strong> yang memanfaatkan AI untuk analitik prediktif, pengambilan keputusan adaptif, dan efisiensi dalam membangun platform yang aman sekaligus cerdas.',
+                // heroDesc: 'Membangun solusi cerdas masa depan. Saya seorang <strong class="text-white font-semibold">AI Engineer</strong> & Backend Specialist yang mengubah data kompleks menjadi keputusan bisnis nyata.',
+                heroBtn1: "Lihat Portofolio", heroBtn2: 'Mari Berdiskusi <i class="fas fa-arrow-right"></i>',
+                aboutTitle: "Tentang Saya",
+                aboutDesc1: "Saya adalah seorang Blockchain Developer dengan 3 tahun pengalaman membangun smart contract dan infrastruktur blockchain yang aman dan scalable. Kini aktif mengembangkan keahlian sebagai AI Engineer, dengan fokus pada LLMs, RAG, vector databases, dan reasoning models.",
+                aboutDesc2: "Saya juga mengeksplorasi ekosistem AMD Ryzen AI dan akselerasi NPU/GPU untuk mengoptimalkan workflow AI lokal. Didukung sertifikasi Google di bidang AI Essentials dan Cyber Security, saya berkomitmen menghadirkan solusi inovatif yang menggabungkan blockchain, AI, dan hardware acceleration untuk dampak nyata.",
+                stat1: "Proyek Selesai", stat2: "Tahun Pengalaman", stat3: "Sertifikasi yang Diperoleh", stat4: "Publikasi Riset",
+                skillsTitle: "Keahlian & Teknologi", skillsDesc: "Alat dan teknologi yang saya gunakan sehari-hari untuk membangun arsitektur sistem yang tangguh.",
+                skillCat1: "Bahasa Pemrograman", skillCat2: "Alat dan Kerangka Kerja AI", skillCat3: "Alat dan Kerangka Kerja Blockchain", skillCat4: "Backend Development", skillCat5: "Cloud & MLOps", skillCat6: "Cyber Security", swipeText: '<i class="fas fa-arrows-alt-h"></i> Geser',
+                projectTitle: "Pengalaman Proyek", projectDesc: "Beberapa karya terbaik yang pernah saya kembangkan.",
+                detailFullDesc: "Deskripsi Lengkap", detailTech: "Teknologi", detailClose: "Tutup", detailViewProject: "Lihat Project",
+                restrictedTitle: "Akses Terbatas",
+                restrictedDesc: "Project ini memiliki batasan akses karena terikat perjanjian kerjasama eksklusif dengan klien. Detail lengkap dan implementasi teknis tidak dapat dibagikan secara publik.",
+                restrictedWhy: "Mengapa?",
+                restrictedWhyDesc: "Project ini dikembangkan berdasarkan perjanjian kerjasama eksklusif dengan klien.",
+                restrictedInfo: "Info Lebih Lanjut:",
+                restrictedInfoDesc: "Hubungi saya untuk mengetahui portfolio lengkap atau pembelajaran teknis dari project ini.",
+                restrictedClose: "Tutup",
+                restrictedContact: "Hubungi Saya",
+                prevBtn: "Sebelumnya", nextBtn: "Berikutnya",
+                srvSub: "Solusi Untuk Bisnis Anda", srvTitle: "Layanan Freelance AI & Blockchain", srvDesc: "Butuh bantuan mengintegrasikan AI atau Blockchain yang aman? Saya siap mengubah ide kompleks menjadi produk bernilai.",
+                srv1T: "Integrasi LLM", srv1D: "Integrasi ChatGPT atau model open-source untuk otomatisasi dokumen dan chatbot cerdas.",
+                srv2T: "Hardware-Accelerated AI", srv2D: "Optimalisasi model pada AMD Ryzen AI (NPU) dan NVIDIA TensorRT untuk performa tinggi dengan biaya rendah.",
+                srv3T: "Pengembangan Blockchain", srv3D: "Pengembangan Smart Contracts dan DApps yang aman, efisien, dan transparan di berbagai jaringan blockchain.",
+                srv4T: "Keamanan & Backend", srv4D: "Arsitektur API yang aman dan skalabel untuk menghubungkan AI ke aplikasi utama Anda.",
+                // srv1T: "Custom AI/ML Models", srv1D: "Pembuatan model Machine Learning dari nol sesuai kebutuhan spesifik data bisnis Anda.",
+                // srv2T: "Integrasi LLM & NLP", srv2D: "Integrasi ChatGPT atau model open-source untuk otomatisasi dokumen dan chatbot.",
+                // srv3T: "Computer Vision", srv3D: "Sistem pengenalan gambar, deteksi objek, pengawasan otomatis, dan OCR.",
+                // srv4T: "Keamanan & Backend", srv4D: "Arsitektur API yang aman dan skalabel untuk menghubungkan AI ke aplikasi utama Anda.",
+                ctaTitle: "Punya ide proyek AI?", ctaDesc: "Mari jadwalkan meeting gratis 30 menit untuk membahas kebutuhan Anda.", ctaBtn: "Sewa Jasa Saya",
+                contactTitle: "Hubungi Saya", contactDesc: "Tertarik berkolaborasi, ada pertanyaan, atau sekadar menyapa? Kotak masuk saya selalu terbuka!",
+                locTitle: "Lokasi", locDesc: "Jakarta Pusat, Indonesia (Tersedia Remote)",
+                formName: "Nama Lengkap", formEmail: "Alamat Email", formSubj: "Subjek Pekerjaan", formMsg: "Pesan Anda",
+                opt1: "Proyek Freelance AI", opt2: "Konsultasi Data / Security", opt3: "Tawaran Full-time", opt4: "Lainnya",
+                formMsgPlaceholder: "Ceritakan sedikit tentang proyek atau kebutuhan Anda...",
+                formBtn: "Kirim Pesan", footerText: "Didesain dengan hati dan kode.", toastSuccess: "Pesan berhasil dikirim via Web3Forms!",
+                captchaError: "Mohon selesaikan Captcha terlebih dahulu."
+            },
+            en: {
+                navHome: "Home", navAbout: "About Me", navSkills: "Skills", navProjects: "Projects", navServices: "Services", navContact: "Contact Me",
+                heroBadge: '<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Available for Freelance Projects',
+                heroTitle: 'Hello, I am <br class="md:hidden" /> <span class="gradient-text">Rofi Prima M.</span>',
+                heroDesc: 'an <strong class="text-white font-semibold">AI Engineer & Blockchain Engineer</strong> leveraging AI for predictive analytics, adaptive decision-making, and efficiency to build secure and intelligent platforms.',
+                // heroDesc: 'Building smart solutions for the future. I am an <strong class="text-white font-semibold">AI Engineer</strong> & Backend Specialist turning complex data into actionable business decisions.',
+                heroBtn1: "View Portfolio", heroBtn2: 'Let\'s Discuss <i class="fas fa-arrow-right"></i>',
+                aboutTitle: "About Me",
+                aboutDesc1: "I am a Blockchain Developer with 3 years of experience delivering secure and scalable smart contracts and blockchain infrastructures. Currently, I am expanding into AI Engineering, working with LLMs, RAG, vector databases, and reasoning models.",
+                aboutDesc2: "Alongside this, I explore the AMD Ryzen AI ecosystem—benchmarking NPU/GPU acceleration and integrating hardware insights into practical AI workflows. Backed by Google certifications in AI Essentials and Cyber Security, I aim to merge blockchain and AI into innovative, high‑impact solutions.",
+                stat1: "Projects Done", stat2: "Years Experience", stat3: "Certifications Earned", stat4: "Research Papers",
+                skillsTitle: "Skills & Technologies", skillsDesc: "Tools and technologies I use daily to build robust system architectures.",
+                skillCat1: "Programming Languages", skillCat2: "AI Tools & Frameworks", skillCat3: "Blockchain Tools & Frameworks", skillCat4: "Backend Development", skillCat5: "Cloud & MLOps", skillCat6: "Cyber Security", swipeText: '<i class="fas fa-arrows-alt-h"></i> Swipe',
+                projectTitle: "Project Experience", projectDesc: "Some of the best works I have ever developed.",
+                detailFullDesc: "Full Description", detailTech: "Technologies", detailClose: "Close", detailViewProject: "View Project",
+                restrictedTitle: "Access Restricted",
+                restrictedDesc: "This project has access restrictions due to an exclusive partnership agreement with the client. Full details and technical implementation cannot be shared publicly.",
+                restrictedWhy: "Why?",
+                restrictedWhyDesc: "This project was developed based on an exclusive partnership agreement with the client.",
+                restrictedInfo: "More Information:",
+                restrictedInfoDesc: "Contact me to explore the full portfolio or discuss the technical learnings from this project.",
+                restrictedClose: "Close",
+                restrictedContact: "Contact Me",
+                prevBtn: "Previous", nextBtn: "Next",
+                srvSub: "Solutions For Your Business", srvTitle: "Freelance AI & Blockchain Services", srvDesc: "Need help integrating AI or securing your Blockchain? I am ready to turn complex ideas into valuable products.",
+                srv1T: "LLM Integration", srv1D: "Integrate ChatGPT or open-source models for document automation and smart chatbots.",
+                srv2T: "Hardware-Accelerated AI", srv2D: "Optimizing models on AMD Ryzen AI (NPU) and NVIDIA TensorRT for high performance at lower costs.",
+                srv3T: "Blockchain Development", srv3D: "Developing secure, efficient, and transparent Smart Contracts and DApps across various blockchain networks.",
+                srv4T: "Security & Backend", srv4D: "Secure and scalable API architectures to connect AI to your main applications.",
+                // srv1T: "Custom AI/ML Models", srv1D: "Building Machine Learning models from scratch tailored to your specific business data needs.",
+                // srv2T: "LLM & NLP Integration", srv2D: "Integrate ChatGPT or open-source models for document automation and smart chatbots.",
+                // srv3T: "Computer Vision", srv3D: "Image recognition systems, object detection, automated surveillance, and document OCR.",
+                // srv4T: "Security & Backend", srv4D: "Secure and scalable API architectures to connect AI to your main applications.",
+                ctaTitle: "Have an AI project idea?", ctaDesc: "Let's schedule a free 30-minute meeting to discuss your needs.", ctaBtn: "Hire Me",
+                contactTitle: "Contact Me", contactDesc: "Interested in collaborating, have questions, or just want to say hi? My inbox is always open!",
+                locTitle: "Location", locDesc: "Central Jakarta, Indonesia (Available Remote)",
+                formName: "Full Name", formEmail: "Email Address", formSubj: "Job Subject", formMsg: "Your Message",
+                opt1: "Freelance AI Project", opt2: "Data / Security Consulting", opt3: "Full-time Offer", opt4: "Others",
+                formMsgPlaceholder: "Tell me a bit about your project or needs...",
+                formBtn: "Send Message", footerText: "Designed with heart and code.", toastSuccess: "Message sent successfully via Web3Forms!",
+                captchaError: "Please complete the Captcha first."
+            }
+        };
+
+        let currentLang = 'id';
+
+        function updateLanguage() {
+            // Update Text Nodes
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
+            });
+            // Update InnerHTML Nodes (for elements with spans inside)
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                if (i18n[currentLang][key]) el.innerHTML = i18n[currentLang][key];
+            });
+            // Update placeholder form
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (i18n[currentLang][key]) el.placeholder = i18n[currentLang][key];
+            });
+
+            // Update toggles
+            const langLabel = currentLang === 'id' ? 'EN' : 'ID';
+            document.getElementById('currentLangText').textContent = langLabel;
+            document.getElementById('langToggleBtnMobile').textContent = langLabel;
+
+            // Re-render projects to show translated data
+            renderProjects();
+
+            // Update Detail Modal if open
+            if (currentDetailProjIdx !== null && document.getElementById('projectDetailModal').classList.contains('visible')) {
+                openProjectDetail(currentDetailProjIdx);
+            }
+
+            // Update Restricted Access Modal description
+            const restrictedDescEl = document.getElementById('restrictedDesc');
+            if (restrictedDescEl) {
+                restrictedDescEl.textContent = i18n[currentLang].restrictedDesc;
+            }
+        }
+
+        document.getElementById('langToggleBtn').addEventListener('click', () => {
+            currentLang = currentLang === 'id' ? 'en' : 'id';
+            updateLanguage();
+        });
+        document.getElementById('langToggleBtnMobile').addEventListener('click', () => {
+            currentLang = currentLang === 'id' ? 'en' : 'id';
+            updateLanguage();
+        });
+
+        // ----------------------------------------------------
+        // DYNAMIC PROJECTS & PAGINATION
+        // ----------------------------------------------------
+        const projectsData = [
+            {
+                title: { id: "International Coordination and Monitoring Center", en: "International Coordination and Monitoring Center" },
+                desc: { 
+                    id: "Membangun International Coordination and Monitoring Center dengan integrasi SSO dan gRPC untuk koordinasi lintas negara. Meningkatkan efisiensi transparansi internal hingga 30%.", 
+                    en: "Developed a Coordination and Monitoring Center with SSO and gRPC integration for cross-country coordination. Improved internal transparency efficiency by up to 30%." 
+                },
+                images: [
+                    "images/portfolio-sgt-1.jpg",
+                    "images/portfolio-sgt-2.jpg",
+                    "images/portfolio-sgt-3.jpg",
+                    "images/portfolio-sgt-4.jpg"
+                ],
+                tags: ["NestJs", "Casdoor", "gRPC", "Redis", "PostgreSQL", "Docker", "Microservices"],
+                link: "#"
+            },
+            {
+                title: { id: "Security Integrity Ledger", en: "Security Integrity Ledger" },
+                desc: { 
+                    id: "Membangun Security Integrity Ledger berbasis blockchain untuk pencatatan aktivitas aplikasi terpusat. Mengurangi risiko manipulasi data hingga 45%.", 
+                    en: "Built a blockchain-based Security Integrity Ledger for centralized application activity logging. Reduced data manipulation risks by up to 45%." 
+                },
+                images: [
+                    "images/portfolio-sil-1.jpg",
+                    "images/portfolio-sil-2.jpg",
+                    "images/portfolio-sil-3.jpg"
+                ],
+                tags: ["NestJs", "Ethers", "Solidity", "Go Quorum", "PostgreSQL", "Docker"],
+                link: "#"
+            },
+            {
+                title: { id: "Audit Trail System", en: "Audit Trail System" },
+                desc: { 
+                    id: "Membangun Audit Trail System berbasis blockchain untuk pencatatan aktivitas terpusat dan traceability dokumen. Mempercepat proses audit internal hingga 35%.", 
+                    en: "Developed a blockchain-based Audit Trail System for centralized activity logging and document traceability. Accelerated internal audit processes by up to 35%." 
+                },
+                images: [
+                    "images/portfolio-log-1.jpg",
+                    "images/portfolio-log-2.jpg",
+                    "images/portfolio-log-3.jpg"
+                ],
+                tags: ["GoLang", "JavaScript", "Web3", "Solidity", "QuorumMaker", "On Premise", "Docker"],
+                link: "#"
+            },
+            // {
+            //     title: { id: "API Gateway Security", en: "API Gateway Security" },
+            //     desc: {
+            //         id: "Implementasi WAF (Web Application Firewall) dan Rate Limiting pintar pada infrastruktur microservices untuk menahan serangan DDoS.",
+            //         en: "Implemented WAF (Web Application Firewall) and smart Rate Limiting on microservices infrastructure to mitigate DDoS attacks."
+            //     },
+            //     images: [
+            //         "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            //         "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            //     ],
+            //     tags: ["Node.js", "Nginx", "Cyber Security"],
+            //     link: "#"
+            // },
+            // {
+            //     title: { id: "Sistem Rekomendasi E-Commerce", en: "E-Commerce Recommendation System" },
+            //     desc: {
+            //         id: "Membuat engine rekomendasi personalisasi pengguna dengan Collaborative Filtering yang meningkatkan konversi penjualan sebesar 15%.",
+            //         en: "Created a personalized user recommendation engine with Collaborative Filtering that increased sales conversion by 15%."
+            //     },
+            //     images: [
+            //         "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            //     ],
+            //     tags: ["Python", "TensorFlow", "FastAPI"],
+            //     link: "#"
+            // }
+        ];
+
+        let currentPage = 1;
+        const itemsPerPage = 3;
+
+        function renderProjects() {
+            const grid = document.getElementById('projectGrid');
+            grid.innerHTML = '';
+
+            const startIdx = (currentPage - 1) * itemsPerPage;
+            const endIdx = startIdx + itemsPerPage;
+            const currentProjects = projectsData.slice(startIdx, endIdx);
+
+            currentProjects.forEach((proj, idx) => {
+                const actualIndex = startIdx + idx; // Global index for lightbox reference
+
+                // Color mapping logic for tags
+                const tagHtml = proj.tags.map(tag => {
+                    return `<span class="text-xs font-medium text-gray-300 border border-gray-600 px-2 py-1 rounded">${tag}</span>`;
+                }).join('');
+
+                // Image Carousel UI inside Card if > 1 image
+                let imageHtml = '';
+                if (proj.images.length > 1) {
+                    imageHtml = `
+                        <div class="absolute top-2 right-2 bg-black/60 text-white text-xs px-2 py-1 rounded z-20"><i class="far fa-images"></i> ${proj.images.length}</div>
+                        <img id="cardImg_${actualIndex}" src="${proj.images[0]}" class="w-full h-full object-cover cursor-pointer" onclick="openProjectDetail(${actualIndex})" onerror="this.src='https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                        <button onclick="cardPrevImg(event, ${actualIndex})" class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 text-white w-8 h-8 rounded-full z-20 hover:bg-primary transition cursor-pointer"><i class="fas fa-chevron-left"></i></button>
+                        <button onclick="cardNextImg(event, ${actualIndex})" class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 text-white w-8 h-8 rounded-full z-20 hover:bg-primary transition cursor-pointer"><i class="fas fa-chevron-right"></i></button>
+                    `;
+                } else {
+                    imageHtml = `<img src="${proj.images[0]}" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500 cursor-pointer" onclick="openProjectDetail(${actualIndex})" onerror="this.src='https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">`;
+                }
+
+                const cardHtml = `
+                    <div class="bg-darkBg rounded-2xl overflow-hidden border border-gray-800 card-hover group flex flex-col">
+                        <div class="h-48 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-blue-900/40 mix-blend-overlay z-10 group-hover:opacity-0 transition-opacity duration-300 pointer-events-none"></div>
+                            ${imageHtml}
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-xl font-bold text-white group-hover:text-primary transition-colors cursor-pointer" onclick="openProjectDetail(${actualIndex})">${proj.title[currentLang]}</h3>
+                                <a href="${proj.link}" class="text-gray-400 hover:text-white"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                            <p class="text-gray-400 text-sm mb-6 line-clamp-3">${proj.desc[currentLang]}</p>
+                            <div class="flex flex-wrap gap-2 mt-auto">
+                                ${tagHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += cardHtml;
+            });
+
+            // Update Pagination
+            const totalPages = Math.ceil(projectsData.length / itemsPerPage);
+            document.getElementById('pageIndicator').textContent = `${currentPage} / ${totalPages}`;
+            document.getElementById('prevPageBtn').disabled = currentPage === 1;
+            document.getElementById('nextPageBtn').disabled = currentPage === totalPages;
+        }
+
+        document.getElementById('prevPageBtn').addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderProjects(); } });
+        document.getElementById('nextPageBtn').addEventListener('click', () => { if (currentPage < Math.ceil(projectsData.length / itemsPerPage)) { currentPage++; renderProjects(); } });
+
+        // Initialize Projects
+        renderProjects();
+        // set default placeholder for message textarea (localized)
+        const messageEl = document.getElementById('message');
+        if (messageEl) messageEl.placeholder = i18n[currentLang].formMsgPlaceholder;
+
+        // Initialize Restricted Access Modal description
+        document.getElementById('restrictedDesc').textContent = i18n[currentLang].restrictedDesc;
+
+        // Track current detail modal project index for language updates
+        let currentDetailProjIdx = null;
+
+        // ----------------------------------------------------
+        // PROJECT DETAIL MODAL LOGIC
+        // ----------------------------------------------------
+        function openProjectDetail(projIdx) {
+            currentDetailProjIdx = projIdx;
+            const proj = projectsData[projIdx];
+            const modal = document.getElementById('projectDetailModal');
+            
+            // Set title
+            document.getElementById('detailTitle').textContent = proj.title[currentLang];
+            
+            // Set full description (no line clamp)
+            document.getElementById('detailDesc').textContent = proj.desc[currentLang];
+            
+            // Build image gallery
+            const imageGallery = document.getElementById('detailImageGallery');
+            imageGallery.innerHTML = '';
+            proj.images.forEach((imgSrc, idx) => {
+                const imgHtml = `
+                    <div class="detail-image-item" onclick="openLightbox(${projIdx}, ${idx})" style="cursor: pointer;">
+                        <img src="${imgSrc}" alt="Project Image ${idx + 1}" 
+                            style="width: 100%; height: auto; display: block; max-height: 300px; object-fit: cover;"
+                            onerror="this.src='https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                        <div class="detail-image-overlay"></div>
+                    </div>
+                `;
+                imageGallery.innerHTML += imgHtml;
+            });
+            
+            // Set tags
+            const tagsHtml = proj.tags.map(tag => 
+                `<span class="text-xs sm:text-sm font-medium text-primary border border-primary/50 px-2 sm:px-3 py-1 rounded-full">${tag}</span>`
+            ).join('');
+            document.getElementById('detailTags').innerHTML = tagsHtml;
+            
+            // Show modal
+            modal.classList.add('visible');
+        }
+
+        // Close detail modal
+        document.getElementById('closeProjectDetail').addEventListener('click', () => {
+            document.getElementById('projectDetailModal').classList.remove('visible');
+        });
+        
+        document.getElementById('closeDetailBtn').addEventListener('click', () => {
+            document.getElementById('projectDetailModal').classList.remove('visible');
+        });
+        
+        // Close modal when clicking outside
+        document.getElementById('projectDetailModal').addEventListener('click', (e) => {
+            if (e.target.id === 'projectDetailModal') {
+                document.getElementById('projectDetailModal').classList.remove('visible');
+            }
+        });
+
+        // VIEW PROJECT BUTTON - Open Restricted Access Modal
+        document.getElementById('viewProjectBtn').addEventListener('click', () => {
+            document.getElementById('restrictedAccessModal').classList.add('visible');
+        });
+
+        // Close restricted access modal
+        document.getElementById('closeRestrictedModal').addEventListener('click', () => {
+            document.getElementById('restrictedAccessModal').classList.remove('visible');
+        });
+
+        document.getElementById('closeRestrictedBtn').addEventListener('click', () => {
+            document.getElementById('restrictedAccessModal').classList.remove('visible');
+        });
+
+        // Close restricted modal when clicking outside
+        document.getElementById('restrictedAccessModal').addEventListener('click', (e) => {
+            if (e.target.id === 'restrictedAccessModal') {
+                document.getElementById('restrictedAccessModal').classList.remove('visible');
+            }
+        });
+
+        // Close both modals when clicking contact button
+        document.getElementById('contactRestrictedBtn').addEventListener('click', () => {
+            document.getElementById('restrictedAccessModal').classList.remove('visible');
+            document.getElementById('projectDetailModal').classList.remove('visible');
+        });
+
+        // ----------------------------------------------------
+        // CARD IMAGE SLIDER LOGIC
+        // ----------------------------------------------------
+        // Stores current active image index for cards that have multiple images
+        const cardImgIndices = {};
+
+        function cardNextImg(e, projIdx) {
+            e.stopPropagation();
+            if (!cardImgIndices[projIdx]) cardImgIndices[projIdx] = 0;
+            const proj = projectsData[projIdx];
+            cardImgIndices[projIdx] = (cardImgIndices[projIdx] + 1) % proj.images.length;
+            const imgEl = document.getElementById(`cardImg_${projIdx}`);
+            imgEl.src = proj.images[cardImgIndices[projIdx]];
+            imgEl.onerror = function() {
+                this.src = 'https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
+            };
+        }
+        function cardPrevImg(e, projIdx) {
+            e.stopPropagation();
+            if (!cardImgIndices[projIdx]) cardImgIndices[projIdx] = 0;
+            const proj = projectsData[projIdx];
+            cardImgIndices[projIdx] = (cardImgIndices[projIdx] - 1 + proj.images.length) % proj.images.length;
+            const imgEl = document.getElementById(`cardImg_${projIdx}`);
+            imgEl.src = proj.images[cardImgIndices[projIdx]];
+            imgEl.onerror = function() {
+                this.src = 'https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
+            };
+        }
+
+        // ----------------------------------------------------
+        // LIGHTBOX LOGIC
+        // ----------------------------------------------------
+        let activeLightboxProj = null;
+        let activeLightboxImgIdx = 0;
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxInd = document.getElementById('lightboxIndicator');
+
+        window.openLightbox = function (projIdx, imgIdx) {
+            activeLightboxProj = projectsData[projIdx];
+            activeLightboxImgIdx = imgIdx;
+
+            lightbox.classList.add('visible');
+            lightbox.classList.remove('opacity-0');
+            updateLightboxUI();
+
+            // Hide prev/next if only 1 image
+            if (activeLightboxProj.images.length <= 1) {
+                document.getElementById('lightboxPrev').style.display = 'none';
+                document.getElementById('lightboxNext').style.display = 'none';
+            } else {
+                document.getElementById('lightboxPrev').style.display = 'block';
+                document.getElementById('lightboxNext').style.display = 'block';
+            }
+        }
+
+        function updateLightboxUI() {
+            lightboxImg.src = activeLightboxProj.images[activeLightboxImgIdx];
+            lightboxImg.onerror = function() {
+                this.src = 'https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
+            };
+            lightboxInd.textContent = `${activeLightboxImgIdx + 1} / ${activeLightboxProj.images.length}`;
+        }
+
+        document.getElementById('closeLightbox').addEventListener('click', () => {
+            lightbox.classList.add('opacity-0');
+            setTimeout(() => lightbox.classList.remove('visible'), 300);
+        });
+
+        document.getElementById('lightboxNext').addEventListener('click', () => {
+            activeLightboxImgIdx = (activeLightboxImgIdx + 1) % activeLightboxProj.images.length;
+            updateLightboxUI();
+        });
+
+        document.getElementById('lightboxPrev').addEventListener('click', () => {
+            activeLightboxImgIdx = (activeLightboxImgIdx - 1 + activeLightboxProj.images.length) % activeLightboxProj.images.length;
+            updateLightboxUI();
+        });
+
+        // ----------------------------------------------------
+        // SKILLS CAROUSEL LOGIC
+        // ----------------------------------------------------
+        const skillsContainer = document.getElementById('skillsContainer');
+        const scrollAmount = 400; // approximately one card width
+
+        document.getElementById('btnNextSkill').addEventListener('click', () => {
+            skillsContainer.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        });
+        document.getElementById('btnPrevSkill').addEventListener('click', () => {
+            skillsContainer.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+        });
+
+        // ----------------------------------------------------
+        // UI INTERACTIONS (Nav, Scroll, Form)
+        // ----------------------------------------------------
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+                navbar.style.background = 'rgba(15, 23, 42, 0.95)';
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.style.background = 'rgba(15, 23, 42, 0.8)';
+            }
+        });
+
+        // Fade in elements on scroll
+        const fadeElements = document.querySelectorAll('.fade-in-section');
+        const appearOptions = { threshold: 0.15, rootMargin: "0px 0px -50px 0px" };
+        const appearOnScroll = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            });
+        }, appearOptions);
+
+        fadeElements.forEach(el => { appearOnScroll.observe(el); });
+
+        // Hitung Karakter Textarea
+        const messageInput = document.getElementById('message');
+        const charCount = document.getElementById('charCount');
+        messageInput.addEventListener('input', function () {
+            charCount.textContent = `${this.value.length}/1000`;
+            if (this.value.length > 950) charCount.classList.add('text-red-400');
+            else charCount.classList.remove('text-red-400');
+        });
+
+        // AJAX Handle Form Submission for Web3Forms
+        const form = document.getElementById('contactForm');
+        const toast = document.getElementById('toast');
+
+        // Fungsi pembersihan string sederhana (Basic Sanitization) mencegah XSS payload standar
+        function sanitizeHTML(str) {
+            return str.replace(/[^\w. @-]/gi, function (c) {
+                return '&#' + c.charCodeAt(0) + ';';
+            });
+        }
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Validasi Frontend HCaptcha khusus jika menggunakan form AJAX manual
+            const hcaptchaResponse = form.querySelector('[name=h-captcha-response]');
+            if (hcaptchaResponse && !hcaptchaResponse.value) {
+                toast.textContent = i18n[currentLang].captchaError;
+                toast.classList.add('error', 'show');
+                setTimeout(() => toast.classList.remove('show'), 4000);
+                return;
+            }
+
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerHTML;
+
+            submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Mengirim...';
+            submitBtn.disabled = true;
+
+            const formData = new FormData(form);
+            const dataObj = {};
+
+            // Ekstraksi data dan sanitasi string sebelum dikirim ke Web3Forms
+            formData.forEach((value, key) => {
+                // Kita bersihkan input user (Name, Message)
+                if (key === 'name' || key === 'message') {
+                    dataObj[key] = sanitizeHTML(value);
+                } else {
+                    dataObj[key] = value;
+                }
+            });
+
+            // Get the name input value
+            const name = dataObj.name;
+            const subjectValue = dataObj.subject;
+
+            // Create a custom subject
+            const subject = `Message from Website Portfolio - ${name} - Subject : ${subjectValue}`;
+
+            // Append the custom subject to the form data
+            dataObj.subject = subject;
+
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(dataObj)
+            })
+                .then(async (response) => {
+                    let jsonResponse = await response.json();
+                    if (response.status == 200) {
+                        toast.textContent = i18n[currentLang].toastSuccess;
+                        toast.classList.remove('error');
+                        toast.classList.add('show');
+                        form.reset();
+                        charCount.textContent = "0/1000"; // Reset counter
+                        // Reset hCaptcha jika ada
+                        if (typeof hcaptcha !== 'undefined') hcaptcha.reset();
+                    } else {
+                        toast.textContent = currentLang === 'id' ? "Gagal: Validasi Keamanan Gagal" : "Failed: Security Validation Failed";
+                        toast.classList.add('error', 'show');
+                    }
+                })
+                .catch(error => {
+                    toast.textContent = currentLang === 'id' ? "Terjadi kesalahan jaringan." : "Network error occurred.";
+                    toast.classList.add('error', 'show');
+                })
+                .finally(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    setTimeout(() => { toast.classList.remove('show'); }, 4000);
+                });
+        });
+    </script>
+</body>
+
+</html>
