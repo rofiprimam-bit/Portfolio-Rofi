@@ -1182,7 +1182,7 @@
                     "images/portfolio-sgt-4.jpg"
                 ],
                 tags: ["NestJs", "Casdoor", "gRPC", "Redis", "PostgreSQL", "Docker", "Microservices"],
-                link: "#"
+                link: "restricted"
             },
             {
                 title: { id: "Security Integrity Ledger", en: "Security Integrity Ledger" },
@@ -1196,7 +1196,7 @@
                     "images/portfolio-sil-3.jpg"
                 ],
                 tags: ["NestJs", "Ethers", "Solidity", "Go Quorum", "PostgreSQL", "Docker"],
-                link: "#"
+                link: "restricted"
             },
             {
                 title: { id: "Audit Trail System", en: "Audit Trail System" },
@@ -1210,7 +1210,7 @@
                     "images/portfolio-log-3.jpg"
                 ],
                 tags: ["GoLang", "JavaScript", "Web3", "Solidity", "QuorumMaker", "On Premise", "Docker"],
-                link: "#"
+                link: "restricted"
             },
             // {
             //     title: { id: "API Gateway Security", en: "API Gateway Security" },
@@ -1280,7 +1280,10 @@
                         <div class="p-6 flex flex-col flex-grow">
                             <div class="flex justify-between items-start mb-4">
                                 <h3 class="text-xl font-bold text-white group-hover:text-primary transition-colors cursor-pointer" onclick="openProjectDetail(${actualIndex})">${proj.title[currentLang]}</h3>
-                                <a href="${proj.link}" class="text-gray-400 hover:text-white"><i class="fas fa-external-link-alt"></i></a>
+                                ${proj.link === 'restricted'
+                                    ? `<a href="#" onclick="openRestrictedModal(event)" class="text-gray-400 hover:text-white"><i class="fas fa-external-link-alt"></i></a>`
+                                    : `<a href="${proj.link}" class="text-gray-400 hover:text-white"><i class="fas fa-external-link-alt"></i></a>`
+                                }
                             </div>
                             <p class="text-gray-400 text-sm mb-6 line-clamp-3">${proj.desc[currentLang]}</p>
                             <div class="flex flex-wrap gap-2 mt-auto">
@@ -1368,6 +1371,12 @@
                 document.getElementById('projectDetailModal').classList.remove('visible');
             }
         });
+
+        // Open Restricted Access Modal
+        function openRestrictedModal(event) {
+            event.preventDefault();
+            document.getElementById('restrictedAccessModal').classList.add('visible');
+        }
 
         // VIEW PROJECT BUTTON - Open Restricted Access Modal
         document.getElementById('viewProjectBtn').addEventListener('click', () => {
